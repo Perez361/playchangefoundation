@@ -4,6 +4,9 @@ import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import type { GalleryItem } from '@/lib/gallery'
 
+/** Shared by the grid and the lightbox preview, so both use one cached file. */
+const THUMB_SIZES = '(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw'
+
 interface Props {
   groups: { album: string; items: GalleryItem[] }[]
 }
@@ -64,7 +67,7 @@ export default function GalleryGrid({ groups }: Props) {
                     src={item.url}
                     alt={item.alt ?? ''}
                     fill
-                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                    sizes={THUMB_SIZES}
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   {item.caption && (
@@ -125,11 +128,25 @@ export default function GalleryGrid({ groups }: Props) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative mx-auto h-[70vh] w-full">
+              {/* The full-size view shows the uploaded file itself, not a
+                  re-encoded copy. An original can be several megabytes, so the
+                  thumbnail the grid already loaded stands in until it arrives.
+                  Keyed by image so the previous photo never lingers. */}
               <Image
+                key={`${open.id}-preview`}
+                src={open.url}
+                alt=""
+                fill
+                sizes={THUMB_SIZES}
+                className="object-contain"
+              />
+              <Image
+                key={open.id}
                 src={open.url}
                 alt={open.alt ?? ''}
                 fill
-                sizes="100vw"
+                unoptimized
+                loading="eager"
                 className="object-contain"
               />
             </div>
