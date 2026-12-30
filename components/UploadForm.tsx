@@ -201,7 +201,7 @@ export default function UploadForm({ token }: { token: string }) {
     <div className="rounded-lg bg-white p-6 shadow-lg md:p-8">
       <h1 className="text-3xl font-bold text-primary">{info.title}</h1>
       <p className="mt-2 text-gray-600">
-        Share your photos and videos with PlayChange Foundation. They are sent in full quality.
+        Share your photos and videos with PlayChange Foundation.
       </p>
 
       <label htmlFor="uploader-name" className="mb-2 mt-6 block font-medium text-gray-700">
