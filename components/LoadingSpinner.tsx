@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { loaderLogo } from '@/lib/loader-logo'
 
 export default function LoadingSpinner() {
   const [isLoading, setIsLoading] = useState(true)
@@ -19,7 +20,7 @@ export default function LoadingSpinner() {
   return (
     <div className="loader-wrapper">
       <div className="loader">
-        <img src="/images/pcf-logo.png" alt="PlayChange Foundation Logo" />
+        <img src={loaderLogo} alt="" />
       </div>
     </div>
   )
